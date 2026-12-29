@@ -8,6 +8,8 @@
     "dev": "vite",
     "dev:cloud": "vite --mode cloud",
     "build": "tsc -b && vite build",
+    "dev:demo": "vite --mode demo --port 5191",
+    "build:demo": "tsc -b && vite build --mode demo --outDir dist-demo",
     "build:cloud": "tsc -b && vite build --mode cloud",
     "preview": "vite preview --port 5190 --strictPort",
     "typecheck": "tsc -b --noEmit",

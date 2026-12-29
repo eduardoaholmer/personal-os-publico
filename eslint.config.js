@@ -7,7 +7,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'docs', 'dev-dist', 'src/lib/database.types.ts'] },
+  { ignores: ['dist', 'dist-demo', 'coverage', 'docs', 'dev-dist', 'src/lib/database.types.ts'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

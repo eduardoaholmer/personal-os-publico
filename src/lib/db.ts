@@ -1,5 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 
+import { isDemo } from './demo'
+
 /**
  * Banco local (IndexedDB) do aparelho:
  * - outbox: alterações esperando o servidor, em ordem (seq);
@@ -44,5 +46,5 @@ class LocalDb extends Dexie {
   }
 }
 
-/** null onde não há IndexedDB (testes, navegação privada antiga): tudo fica só em memória. */
-export const localDb: LocalDb | null = typeof indexedDB === 'undefined' ? null : new LocalDb()
+/** null onde não há IndexedDB (testes, navegação privada antiga) e na demonstração: tudo fica só em memória. */
+export const localDb: LocalDb | null = isDemo || typeof indexedDB === 'undefined' ? null : new LocalDb()

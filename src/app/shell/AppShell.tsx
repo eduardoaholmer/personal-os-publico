@@ -40,6 +40,8 @@ import {
   useWorkspaceFilter,
   WorkspaceSwitcher,
 } from '@/features/workspaces'
+import { DemoBanner } from '@/demo/DemoBanner'
+import { isDemo } from '@/lib/demo'
 import { useNow } from '@/lib/useNow'
 import { useSyncStatus } from '@/lib/sync/useSyncStatus'
 
@@ -179,6 +181,7 @@ export function AppShell() {
             tabIndex={-1}
             className="flex min-w-0 flex-col gap-5 pb-[calc(100px+env(safe-area-inset-bottom))] outline-none md:pb-6"
           >
+            {isDemo ? <DemoBanner /> : null}
             <SyncBanner />
             <CourseOptions value={courseOptions}>
               <TaskDetailsExtras value={renderTaskExtras}>
