@@ -1,0 +1,9 @@
+dist
+coverage
+dev-dist
+package-lock.json
+src/styles/tokens.css
+src/lib/database.types.ts
+supabase/.temp
+supabase/config.jsonc
+supabase/templates

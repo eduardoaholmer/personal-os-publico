@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>Seu acesso ao Personal OS</title>
+  </head>
+  <body style="margin:0;padding:32px 16px;background:#060912;color:#eef1f8;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;margin:0 auto">
+      <tr>
+        <td style="padding:28px;border-radius:20px;background:#0f1424;border:1px solid #232a3d">
+          <p style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8790a8">Personal OS</p>
+          <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:700">Seu link de acesso</h1>
+          <p style="margin:0 0 24px;font-size:14px;line-height:1.55;color:#a9b1c6">Toque no botão para entrar. Abra no mesmo aparelho em que você pediu o link.</p>
+          <p style="margin:0 0 28px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 22px;border-radius:14px;background:#5b8cff;color:#060912;font-size:14px;font-weight:600;text-decoration:none">Entrar no Personal OS</a></p>
+          <p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#a9b1c6">Está em outro aparelho? Digite este código na tela de entrada:</p>
+          <p style="margin:0 0 24px;font-size:28px;font-weight:700;letter-spacing:.3em;font-variant-numeric:tabular-nums">{{ .Token }}</p>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:#8790a8">O link e o código valem por 1 hora e funcionam uma vez. Se não foi você, ignore este e-mail.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

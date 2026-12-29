@@ -1,0 +1,1688 @@
+/* =====================================================================
+   Personal OS — tokens da identidade Liquid Glass
+   Fonte: artboard "Fundação visual" do canvas do Personal OS.
+
+   Como usar (Tailwind CSS v4):
+     src/styles/globals.css
+       @import "tailwindcss";
+       @import "./tokens.css";
+
+     src/main.tsx (fontes auto-hospedadas, funcionam offline na PWA)
+       import "@fontsource-variable/inter";
+       import "@fontsource-variable/manrope";
+
+   Regra: componentes usam estas variáveis/utilities. Nada de hex solto.
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Fundo e superfícies ---------- */
+  --bg: #060912;                      /* base de todas as telas */
+  --bg-2: #0a0f1f;                    /* meio do degradê vertical */
+  --surface: rgba(13, 18, 34, 0.62);  /* vidro: cards, sidebar, barras */
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  --surface-strong: rgba(14, 19, 36, 0.86); /* ⌘K, captura, modais, sheets */
+  --surface-solid: #0f1424;           /* substitui o vidro com transparência reduzida */
+  --field: rgba(255, 255, 255, 0.04); /* fundo de inputs */
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --hover: rgba(255, 255, 255, 0.05);
+  --selected: rgba(91, 140, 255, 0.13);
+
+  /* ---------- Texto (contraste medido sobre o vidro) ---------- */
+  --text-1: #eef1f8;        /* 15.6:1  títulos, valores */
+  --text-2: #a9b1c6;        /*  8.2:1  apoio, controles inativos */
+  --text-3: #8790a8;        /*  5.5:1  rótulos, legendas, metadados */
+  --text-link: #8aaeff;     /*  8.1:1 */
+  --text-on-light: #0a0e1a; /* texto sobre o botão primário claro */
+
+  /* ---------- Luz e acentos ---------- */
+  --blue: #5b8cff;     /* acento principal, foco, item ativo */
+  --cyan: #3dd6f5;
+  --violet: #9b7bff;
+  --magenta: #f062c0;
+
+  /* ---------- Estados (sempre com texto ou símbolo junto) ---------- */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --warning-text: #fcd36a;
+  --danger: #ff7a85;
+  --danger-text: #ff8a94;
+  --info: #5b8cff;
+
+  /* ---------- Espaços (o usuário pode trocar a cor) ---------- */
+  --ws-pessoal: var(--cyan);
+  --ws-trabalho: var(--blue);
+  --ws-projetos: var(--violet);
+  --ws-estudos: var(--magenta);
+
+  /* ---------- Gráficos (ordem fixa, nunca cíclica) ---------- */
+  --chart-1: var(--blue);
+  --chart-2: var(--cyan);
+  --chart-3: var(--violet);
+  --chart-4: var(--magenta);
+  --chart-other: #6b7590;
+  --chart-planned: var(--text-3); /* linha tracejada de "previsto" */
+  --chart-grid: rgba(255, 255, 255, 0.06);
+
+  /* ---------- Raios ---------- */
+  --r-tag: 8px;      /* etiqueta, kbd */
+  --r-item: 12px;    /* item de menu */
+  --r-control: 14px; /* botão, campo, item de lista */
+  --r-card: 16px;    /* card interno, card do Kanban */
+  --r-widget: 20px;  /* widgets e painéis */
+  --r-panel: 24px;   /* sidebar, modal, sheet */
+
+  /* ---------- Sombras, brilho e foco ---------- */
+  --sh-glass: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  --sh-modal: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 40px 120px -24px rgba(0, 0, 0, 0.85),
+    0 0 90px -20px rgba(91, 140, 255, 0.5);
+  --glow-active: inset 0 0 0 1px rgba(120, 150, 255, 0.35), 0 0 24px -6px rgba(91, 140, 255, 0.45);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--blue);
+
+  --blur-glass: 24px;
+  --blur-modal: 30px;
+  --blur-orb: 80px;
+
+  /* ---------- Movimento ---------- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-hover: 120ms;   /* fundo e borda de controles */
+  --dur-control: 200ms; /* abas, filtros, checkbox */
+  --dur-panel: 320ms;   /* drawer, ⌘K, captura: aparecer + subir 8px */
+  --dur-layout: 450ms;  /* reorganizar widgets */
+}
+
+/* ---------- Tema do Tailwind v4 (gera as classes) ----------
+   Exemplos: bg-surface, text-fg-2, border-line, text-ws-trabalho,
+   rounded-widget, shadow-glass, font-display, text-metric, ease-glass */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-solid: var(--surface-solid);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+
+  --color-fg-1: var(--text-1);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-link: var(--text-link);
+  --color-on-light: var(--text-on-light);
+
+  --color-accent: var(--blue);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-magenta: var(--magenta);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-fg: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-text);
+  --color-info: var(--info);
+
+  --color-ws-pessoal: var(--ws-pessoal);
+  --color-ws-trabalho: var(--ws-trabalho);
+  --color-ws-projetos: var(--ws-projetos);
+  --color-ws-estudos: var(--ws-estudos);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-other: var(--chart-other);
+
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope Variable", Manrope, "Inter Variable", Inter, system-ui, sans-serif;
+
+  /* Escala tipográfica (nome = papel na interface) */
+  --text-display: 44px;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+  --text-page: 38px;
+  --text-page--line-height: 1.05;
+  --text-page--letter-spacing: -0.03em;
+  --text-page--font-weight: 600;
+  --text-panel: 22px;
+  --text-panel--line-height: 1.25;
+  --text-panel--letter-spacing: -0.02em;
+  --text-panel--font-weight: 600;
+  --text-widget: 16px;
+  --text-widget--line-height: 1.3;
+  --text-widget--font-weight: 600;
+  --text-metric: 34px;
+  --text-metric--line-height: 1;
+  --text-metric--letter-spacing: -0.03em;
+  --text-metric--font-weight: 600;
+  --text-body: 15px;
+  --text-body--line-height: 1.55;
+  --text-ui: 13.5px;
+  --text-ui--line-height: 1.4;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-label: 11px;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.07em;
+  --text-label--font-weight: 500;
+
+  --radius-tag: var(--r-tag);
+  --radius-item: var(--r-item);
+  --radius-control: var(--r-control);
+  --radius-card: var(--r-card);
+  --radius-widget: var(--r-widget);
+  --radius-panel: var(--r-panel);
+
+  --shadow-glass: var(--sh-glass);
+  --shadow-modal: var(--sh-modal);
+  --shadow-active: var(--glow-active);
+
+  --ease-glass: var(--ease);
+}
+
+/* ---------- Complementos do artboard ----------
+   Valores usados na Fundação visual e em Estados que não estavam acima.
+   Ficam aqui para que nenhum componente precise de cor solta. */
+:root {
+  --line-field: rgba(255, 255, 255, 0.1);   /* borda de campo, chip, kbd */
+  --divider: rgba(255, 255, 255, 0.07);     /* divisória entre linhas de uma seção */
+  --track: rgba(255, 255, 255, 0.08);       /* trilho de progresso e interruptor desligado */
+  --fill: rgba(255, 255, 255, 0.04);        /* seletor de espaço, campos discretos */
+  --fill-strong: rgba(255, 255, 255, 0.07); /* kbd, botão discreto */
+  --fill-active: rgba(255, 255, 255, 0.1);  /* item escolhido em controle neutro (Segmented, chip ligado) */
+  --text-code: #c4cbdc;                     /* trechos de código e selos neutros */
+
+  /* Texto claro sobre fundo tingido (pílulas, faixas, botão de perigo) */
+  --danger-soft: #ffb3ba;   /* "! Atrasada", "Excluir", "Não deu pra salvar" */
+  --success-soft: #5ee0ad;  /* "✓ Feita" */
+  --warning-soft: #fde7a6;  /* "Você está offline" */
+  --warning-muted: #e9dcb8; /* contador e "Na fila" da faixa offline */
+
+  /* Texto de etiqueta por cor de acento */
+  --blue-soft: #a9c2ff;
+  --cyan-soft: #8de6f8;
+  --violet-soft: #c6b6ff;
+  --magenta-soft: #f7a6dc;
+
+  /* Brilhos do progresso, do interruptor ligado e do ponto de "sincronizado" */
+  --glow-progress: 0 0 10px rgba(110, 130, 255, 0.6);
+  --glow-switch: 0 0 14px rgba(110, 130, 255, 0.5);
+  --glow-success: 0 0 8px rgba(52, 211, 153, 0.7);
+
+  /* Canais RGB das luzes, para a utility orb (--orb: var(--rgb-blue)) */
+  --rgb-blue: 91 140 255;
+  --rgb-cyan: 61 214 245;
+  --rgb-violet: 155 123 255;
+  --rgb-magenta: 240 98 192;
+
+  /* Avatar da conta (topbar) */
+  --avatar-from: #3b5fd9;
+  --avatar-to: #7a5ce6;
+}
+
+@theme inline {
+  --color-line-field: var(--line-field);
+  --color-divider: var(--divider);
+  --color-track: var(--track);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-fill-active: var(--fill-active);
+  --color-code: var(--text-code);
+  --color-danger-soft: var(--danger-soft);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-muted: var(--warning-muted);
+  --color-blue-soft: var(--blue-soft);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-violet-soft: var(--violet-soft);
+  --color-magenta-soft: var(--magenta-soft);
+
+  --shadow-progress: var(--glow-progress);
+  --shadow-switch: var(--glow-switch);
+  --shadow-success: var(--glow-success);
+  --shadow-focus: var(--focus-ring);
+  --color-avatar-from: var(--avatar-from);
+  --color-avatar-to: var(--avatar-to);
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---------- Visual novo (proposta de Estudos, aprovada em 24/12/2026) ----------
+   Amarelo é o agora: hoje, a aula atual, a tela aberta e o número que está mudando.
+   Azul é progresso, verde é "feito", âmbar com "!" é aviso e contorno roxo é o planejado. */
+:root {
+  --lume: #ffe9a3;
+  --lume-dim: rgba(255, 233, 163, 0.16);
+  --lume-line: rgba(255, 233, 163, 0.5);
+  --glow-lume: 0 0 18px rgba(255, 214, 110, 0.42);
+  --glow-led: 0 0 7px rgba(255, 214, 110, 0.5);
+  --glow-led-cool: 0 0 7px rgba(110, 145, 255, 0.6);
+  --led-cool: #cfdcff;
+
+  /* Cartão novo: luz azul no canto e a borda que acende em cima */
+  --edge: linear-gradient(155deg, rgba(190, 206, 255, 0.42), rgba(255, 255, 255, 0.1) 32%, rgba(255, 255, 255, 0.05) 62%, rgba(150, 170, 255, 0.2));
+  --card: radial-gradient(120% 90% at 12% 0%, rgba(110, 145, 255, 0.17), transparent 58%), linear-gradient(180deg, rgba(22, 28, 52, 0.82), rgba(11, 15, 30, 0.86));
+  --sh-card: 0 26px 50px -30px rgba(0, 0, 0, 0.85);
+
+  /* Botão claro em pílula e o botão que desliza */
+  --pill: linear-gradient(180deg, #ffffff, #dfe6fb);
+  --sh-pill: 0 10px 26px -10px rgba(150, 176, 255, 0.75);
+  --slide: linear-gradient(90deg, #4f7dff, #a9c2ff);
+  --sh-knob: 0 0 22px rgba(160, 185, 255, 0.8);
+  --on-step: #0a1534;
+
+  /* Medidor e barra em segmentos */
+  --tick: rgba(255, 255, 255, 0.17);
+  --tick-on: #c9d8ff;
+  --tick-busy: #6f9bff; /* o que passou e tinha algo marcado */
+  --planned: rgba(155, 123, 255, 0.72);
+  --planned-dim: rgba(155, 123, 255, 0.16);
+  /* Etiquetas da régua do dia. Opacas: a haste passa por trás. */
+  --pin: #182041;
+  --pin-hover: #212b54;
+  --pin-past: #0f1429;
+  --pin-now: #2b2a2c;
+  --step: linear-gradient(90deg, #6f9bff, #a9c2ff);
+  --step-up: linear-gradient(180deg, #a9c2ff, #5b8cff);
+
+  /* O ano em quadradinhos: um azul só, do escuro ao claro */
+  --heat-0: rgba(255, 255, 255, 0.065);
+  --heat-1: #28408c;
+  --heat-2: #456fe0;
+  --heat-3: #83a7ff;
+  --heat-4: #cbdaff;
+}
+
+@theme inline {
+  --color-lume: var(--lume);
+  --color-lume-dim: var(--lume-dim);
+  --color-lume-line: var(--lume-line);
+  --color-led-cool: var(--led-cool);
+  --color-tick: var(--tick);
+  --color-tick-on: var(--tick-on);
+  --color-tick-busy: var(--tick-busy);
+  --color-pin: var(--pin);
+  --color-pin-hover: var(--pin-hover);
+  --color-pin-past: var(--pin-past);
+  --color-pin-now: var(--pin-now);
+  --color-planned: var(--planned);
+  --color-planned-dim: var(--planned-dim);
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-on-step: var(--on-step);
+  --shadow-lume: var(--glow-lume);
+}
+
+/* ---------- Agenda (proposta do Calendário, aprovada em 24/12/2026) ----------
+   Superfícies opacas: o cabeçalho e "Para encaixar" ficam presos e a grade passa por baixo. */
+:root {
+  --agenda: #10172f;
+  --agenda-tray: #141b38;
+  --agenda-item: #141c38;               /* tarefa e Google: a cor fica só na borda */
+  --agenda-past: rgba(24, 30, 54, 0.72);
+  --agenda-off: rgba(3, 5, 12, 0.34);   /* fora do horário do dia e o que já passou */
+  --agenda-bar: #8fb0ff;
+  --agenda-bar-past: rgba(143, 176, 255, 0.45);
+}
+
+@theme inline {
+  --color-agenda: var(--agenda);
+  --color-agenda-tray: var(--agenda-tray);
+  --color-agenda-off: var(--agenda-off);
+  --color-agenda-bar: var(--agenda-bar);
+  --color-agenda-bar-past: var(--agenda-bar-past);
+}
+
+/* ---------- Projetos (proposta aprovada em 24/12/2026) ----------
+   Losango roxo é marco, traço azul é tarefa feita. O que está em andamento ganha o cartão maior. */
+:root {
+  --glow-led-late: 0 0 7px rgba(255, 120, 130, 0.5);
+  --glow-pin: 0 0 14px rgba(190, 170, 255, 0.55);
+  --ticket: #161f3d;
+  --ticket-hover: #1b2549;
+  --ticket-big: #1a2550;
+  --ticket-big-hover: #1f2b5c;
+  --ticket-big-line: rgba(143, 176, 255, 0.32);
+  --lane-now: rgba(143, 176, 255, 0.055);
+  --lane-over: rgba(155, 123, 255, 0.13);
+  --rail: rgba(255, 255, 255, 0.15);
+  --rail-next: rgba(143, 176, 255, 0.55);
+  --tick-line: rgba(190, 206, 255, 0.72);  /* contorno do que ainda não foi feito */
+}
+
+@theme inline {
+  --color-ticket: var(--ticket);
+  --color-ticket-hover: var(--ticket-hover);
+  --color-ticket-big: var(--ticket-big);
+  --color-ticket-big-hover: var(--ticket-big-hover);
+  --color-ticket-big-line: var(--ticket-big-line);
+  --color-lane-now: var(--lane-now);
+  --color-lane-over: var(--lane-over);
+  --color-rail: var(--rail);
+  --color-rail-next: var(--rail-next);
+  --color-tick-line: var(--tick-line);
+  --shadow-pin: var(--glow-pin);
+}
+
+/* ---------- Projeto por dentro (proposta aprovada em 26/12/2026) ----------
+   O Roadmap é uma estrada, cheia até hoje e tracejada dali em diante. A decisão é uma bifurcação. Os
+   documentos ficam em três bolsos, com as folhas tingidas pela cor do espaço (--c, posta no elemento). */
+:root {
+  --road-past-1: rgba(91, 140, 255, 0.16);
+  --road-past-2: rgba(127, 164, 255, 0.62);
+  --road-ahead: rgba(150, 172, 255, 0.13);
+  --road-line: rgba(190, 206, 255, 0.42);
+  --road-done: #dbe5ff;        /* tarefa feita, em cima da estrada */
+  --road-hole: #111833;        /* opaco: o miolo da que falta */
+  --road-ring: #0f1630;        /* o respiro em volta do losango */
+  --stem: linear-gradient(180deg, rgba(198, 182, 255, 0.7), rgba(198, 182, 255, 0.18));
+  --stem-done: linear-gradient(180deg, rgba(143, 176, 255, 0.5), rgba(143, 176, 255, 0.12));
+  --forecast: repeating-linear-gradient(90deg, var(--warning-text) 0 5px, transparent 5px 10px);
+  --over: repeating-linear-gradient(110deg, rgba(255, 200, 100, 0.95) 0 4px, rgba(255, 200, 100, 0.28) 4px 8px);
+  --ladder: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.05));
+  --ladder-past: linear-gradient(90deg, rgba(91, 140, 255, 0.2), rgba(143, 176, 255, 0.34), rgba(91, 140, 255, 0.2));
+  --branch: rgba(198, 182, 255, 0.6);
+  --branch-off: rgba(255, 255, 255, 0.24);
+  --fork-wash: radial-gradient(60% 120% at 0 50%, rgba(155, 123, 255, 0.13), transparent 70%);
+  --option: #1a2349;
+  --option-hover: #222d5c;
+  --option-on: rgba(143, 176, 255, 0.24);
+  --sh-option-on: inset 0 0 0 1.5px var(--agenda-bar), 0 0 26px -8px rgba(110, 145, 255, 0.9);
+  --doc: linear-gradient(180deg, rgba(24, 33, 66, 0.53), #10162f), #121935;
+  --doc-page: #1d2750;
+  --pocket: linear-gradient(180deg, #25305f, #182044);
+  --sh-pocket: inset 0 0 0 1px rgba(170, 190, 255, 0.2), inset 0 1px 0 rgba(200, 214, 255, 0.45), 0 -16px 26px -16px #000, 0 22px 34px -22px #000;
+}
+
+@theme inline {
+  --color-road-done: var(--road-done);
+  --color-road-hole: var(--road-hole);
+  --color-road-ring: var(--road-ring);
+  --color-option: var(--option);
+  --color-option-hover: var(--option-hover);
+}
+
+/* ---------- Anotações (proposta aprovada em 25/12/2026) ----------
+   Cada folha é tingida pela cor do espaço dela (--c, posta no elemento). A folha em branco é a única
+   tracejada, e o que está sendo escrito acende em amarelo. */
+:root {
+  --sheet: linear-gradient(180deg, #141b37, #0e1328);
+  --paper: linear-gradient(180deg, #131a35, #0d1226);
+  --paper-tools: #151c39;
+  --paper-ink: #dfe5f6;
+  --paper-code: #cfdcff;
+  --code-well: rgba(0, 0, 0, 0.32);
+  --blank: rgba(255, 255, 255, 0.035);
+  --blank-on: rgba(255, 255, 255, 0.055);
+  --blank-line: rgba(170, 190, 255, 0.3);
+  --blank-line-hover: rgba(170, 190, 255, 0.5);
+  --blank-line-on: rgba(255, 233, 163, 0.55);
+  --hit: rgba(255, 233, 163, 0.24);
+  --link-fill: rgba(143, 176, 255, 0.16);
+  --link-fill-hover: rgba(143, 176, 255, 0.28);
+  --item-hover: rgba(143, 176, 255, 0.05);
+}
+
+@theme inline {
+  --color-paper-tools: var(--paper-tools);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-code: var(--paper-code);
+  --color-hit: var(--hit);
+}
+
+/* ---------- Revisão (proposta aprovada em 25/12/2026) ----------
+   No meio das duas semanas, um poço escuro com o que falta decidir. O bilhete é tingido pela cor do
+   espaço dele (--c, posta no elemento). */
+:root {
+  --well: radial-gradient(90% 60% at 50% 0, rgba(255, 226, 140, 0.1), transparent 70%), rgba(4, 7, 18, 0.34);
+  --well-pane: radial-gradient(90% 60% at 50% 0, rgba(255, 226, 140, 0.12), transparent 70%), var(--card);
+  --deck-1: #172043;
+  --deck-2: #141b38;
+  --slip: linear-gradient(180deg, #24305f, #182145);
+  --slip-line: rgba(190, 206, 255, 0.24);
+  --bar-past: rgba(150, 172, 240, 0.24);
+  --bar-now: linear-gradient(180deg, #c9d8ff, #6f9bff);
+  --glow-bar: 0 0 16px -4px rgba(110, 145, 255, 0.9);
+  --drop: rgba(255, 233, 163, 0.085);  /* o dia que vai receber */
+}
+
+/* ---------- Hábitos (proposta aprovada em 25/12/2026) ----------
+   Cada hábito é uma corda, que vai do azul fechado ao claro conforme fica inteira. O nó de hoje fica na
+   ponta: amarelo enquanto falta, claro quando está preso. */
+:root {
+  --rope-from: #3f5cc0;
+  --rope-to: #d6e0ff;
+  --rope-glow: rgba(120, 154, 255, 0.9);
+  --rope-dot: rgba(10, 18, 52, 0.5);
+  --sh-rope: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 7px 7px -6px rgba(255, 255, 255, 0.5), inset 0 -8px 9px -6px rgba(14, 24, 74, 0.6);
+  --knot: linear-gradient(180deg, #f2f5ff, #c4d2ff);
+  --knot-hover: linear-gradient(180deg, #ffffff, #d6e0ff);
+  --sh-knot: inset 0 1px 0 #fff, 0 0 26px -4px rgba(140, 170, 255, 0.9);
+  --knot-open: #1c1f33;        /* opaco: a linha da corda passa por trás */
+  --knot-open-hover: #2b2c3b;
+}
+
+@theme inline {
+  --color-rope-to: var(--rope-to);
+  --color-rope-dot: var(--rope-dot);
+}
+
+/* ---------- Treinos (proposta aprovada em 25/12/2026) ----------
+   A ficha é uma barra carregada: cada anilha é uma série e a altura é a carga. A feita acende, a de agora
+   é amarela e a que falta é só o contorno. */
+:root {
+  --plate-1: #a9bdff;
+  --plate-2: #6484ee;
+  --plate-3: #3650ae;
+  --plate-done-1: #ffffff;
+  --plate-done-2: #c6d4ff;
+  --plate-done-3: #7f9cf4;
+  --plate-now-1: #fff6d2;
+  --plate-now-2: #ffe9a3;
+  --plate-now-3: #d8ac4a;
+  --plate-flat: #9db4ff;         /* miniatura, sem volume */
+  --plate-hole: #10162c;         /* miniatura do que não foi feito */
+  --plate-line: rgba(170, 190, 255, 0.34);
+  --plate-todo: rgba(120, 146, 230, 0.13);
+  --plate-plan: rgba(255, 233, 163, 0.09);
+  --plate-plan-line: rgba(255, 233, 163, 0.7);
+  --sh-plate: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset -1px 0 0 rgba(8, 14, 46, 0.4), 0 8px 16px -8px rgba(0, 0, 0, 0.8);
+  --sh-plate-done: inset 0 1px 0 #fff, 0 0 20px -3px rgba(130, 162, 255, 0.85);
+  --sh-plate-now: inset 0 1px 0 #fff, 0 0 24px -3px rgba(255, 214, 110, 0.75);
+  --metal-1: #dfe6ff;
+  --metal-2: #8f9cca;
+  --metal-3: #46507a;
+  --collar: #98a6d6;
+  --glow-now: 0 0 0 1.5px var(--lume), 0 0 60px -6px rgba(255, 214, 110, 0.7);
+  --dial-1: #1b2547;             /* o disco do descanso, do miolo para a borda */
+  --dial-2: #121933;
+  --dial-3: #202b55;
+  --dial-4: #182042;
+  --dial-5: #0f1530;
+}
+
+@theme inline {
+  --color-plate-flat: var(--plate-flat);
+  --color-plate-hole: var(--plate-hole);
+  --color-plate-line: var(--plate-line);
+  --color-collar: var(--collar);
+}
+
+@theme inline {
+  --color-deck-1: var(--deck-1);
+  --color-deck-2: var(--deck-2);
+  --color-bar-past: var(--bar-past);
+  --color-drop: var(--drop);
+  --shadow-bar: var(--glow-bar);
+}
+
+/* ---------- Alimentação (proposta aprovada em 25/12/2026) ----------
+   Cada refeição é um prato visto de cima: a fatia é o ingrediente, a cor é o grupo dele e o contorno é o que
+   falta em casa. Quem comeu vê o prato limpo. As três cores passam no teste de daltonismo sobre o cartão. */
+:root {
+  --food-veg: #0fa38c;          /* verduras e frutas */
+  --food-veg-1: #2cc4aa;
+  --food-veg-2: #0b7f6d;
+  --food-meat: #e8604f;         /* carnes, ovos e leite */
+  --food-meat-1: #f88572;
+  --food-meat-2: #c4402f;
+  --food-grain: #6a86f5;        /* grãos e pães */
+  --food-grain-1: #8ea4ff;
+  --food-grain-2: #4763dc;
+  --food-other: #8d97ba;        /* o resto */
+  --food-other-1: #a7b1d3;
+  --food-other-2: #6b7599;
+  --food-cold: #7fd0e8;         /* o que está no congelador */
+  --food-seed: rgba(255, 255, 255, 0.32);     /* a textura de cada grupo no prato grande */
+  --food-grill: rgba(61, 11, 5, 0.3);
+  --food-leaf: rgba(234, 255, 249, 0.3);
+  --food-name: rgba(6, 10, 26, 0.62);         /* contorno do nome escrito na fatia */
+
+  --dish-1: #5d6fa8;            /* a borda do prato, da luz para a sombra */
+  --dish-2: #2b3663;
+  --dish-3: #151c3a;
+  --dish-well-1: #1b244a;
+  --dish-well-2: #0b1024;
+  --dish-line: rgba(200, 214, 255, 0.2);
+  --dish-shade: rgba(5, 8, 20, 0.5);
+  --dish-shine: rgba(255, 255, 255, 0.26);
+  --dish-clean-1: #ffffff;      /* prato limpo: já comeu */
+  --dish-clean-2: #d3deff;
+  --dish-clean-3: #8ba2ee;
+  --dish-clean-well-1: #f4f7ff;
+  --dish-clean-well-2: #b3c2f4;
+  --dish-clean-shade: rgba(80, 104, 190, 0.42);
+  --dish-lid-1: #e6ecff;        /* a tampa: não se sabe o que tem dentro */
+  --dish-lid-2: #98a6d6;
+  --dish-lid-3: #48527e;
+  --dish-lid-line: rgba(20, 28, 60, 0.38);
+  --dish-hole: rgba(206, 218, 255, 0.7);      /* o ingrediente que falta */
+  --dish-hole-fill: rgba(255, 255, 255, 0.025);
+  --dish-empty: rgba(190, 206, 255, 0.42);
+  --dish-offer: rgba(190, 206, 255, 0.6);
+  --dish-offer-fill: rgba(143, 176, 255, 0.06);
+  --glow-dish: 0 0 12px rgba(255, 214, 110, 0.42);
+  --sh-dish: 0 26px 26px rgba(0, 0, 0, 0.5);
+
+  --tray: rgba(5, 8, 20, 0.42);               /* a bandeja do dia */
+  --now-row: rgba(255, 233, 163, 0.055);
+  --now-row-line: rgba(255, 233, 163, 0.26);
+  --offer-cell: rgba(143, 176, 255, 0.07);
+  --offer-cell-line: rgba(170, 190, 255, 0.3);
+  --meter-plan: rgba(143, 176, 255, 0.34);
+  --meter-offer: rgba(143, 176, 255, 0.2);
+  --meter-done: linear-gradient(90deg, #6f9bff, #b6caff);
+  --meter-goal: #dfe6ff;
+}
+
+@theme inline {
+  --color-food-veg: var(--food-veg);
+  --color-food-meat: var(--food-meat);
+  --color-food-grain: var(--food-grain);
+  --color-food-other: var(--food-other);
+  --color-food-cold: var(--food-cold);
+  --color-tray: var(--tray);
+  --color-now-row: var(--now-row);
+  --color-now-row-line: var(--now-row-line);
+  --color-offer-cell: var(--offer-cell);
+  --color-offer-cell-line: var(--offer-cell-line);
+  --color-meter-plan: var(--meter-plan);
+  --color-meter-offer: var(--meter-offer);
+  --color-meter-goal: var(--meter-goal);
+}
+
+/* ---------- Finanças (proposta aprovada em 26/12/2026) ----------
+   Tudo é a mesma moeda e a cor diz para onde ela foi: azul são as contas, ciano o dia a dia, roxo o cartão,
+   prata o que está livre e ouro a parte de hoje. Cada lugar escolhe a sua com uma utility `cash-*`. */
+:root {
+  --coin-free: linear-gradient(90deg, #76839f, #f6f8ff 24%, #d3dcf6 52%, #7a87ab);  /* a moeda de lado */
+  --coin-bill: linear-gradient(90deg, #28469c, #a9c4ff 24%, #5b8cff 52%, #28438f);
+  --coin-day: linear-gradient(90deg, #12697f, #a8f0ff 24%, #3dd6f5 52%, #125f74);
+  --coin-card: linear-gradient(90deg, #4d379f, #cdbfff 24%, #9b7bff 52%, #47338f);
+  --coin-now: linear-gradient(90deg, #a4781f, #fff7dc 24%, #ffe08a 52%, #9c711b);
+  --roll-free: linear-gradient(180deg, #ffffff, #dbe3f9 45%, #8390b3);              /* o rolo deitado */
+  --roll-bill: linear-gradient(180deg, #8fb2ff, #5b8cff 45%, #2d4fae);
+  --roll-day: linear-gradient(180deg, #a5f0ff, #3dd6f5 45%, #157c94);
+  --roll-card: linear-gradient(180deg, #c9baff, #9b7bff 45%, #523ba8);
+  --cash-free-ink: #dfe7ff;                   /* o ponto de cada cor nas legendas */
+  --sh-coin: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 2px rgba(5, 8, 24, 0.38);
+  --sh-coin-small: inset 0 -1px 1px rgba(5, 8, 24, 0.3);
+  --sh-roll: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -5px 9px -3px rgba(5, 8, 24, 0.5);
+  --coin-face: radial-gradient(60% 60% at 40% 40%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 70%, rgba(255, 255, 255, 0.12));
+  --coin-rim: 0 0 0 0.6px rgba(8, 12, 34, 0.45);
+  --coin-groove: rgba(5, 8, 24, 0.34);        /* a ranhura entre duas moedas */
+  --coin-shine: rgba(255, 255, 255, 0.2);
+  --coin-hole: rgba(214, 224, 255, 0.05);     /* a moeda que não vai existir: só o contorno */
+  --coin-hole-line: rgba(214, 224, 255, 0.42);
+  --coin-leaving: rgba(255, 233, 163, 0.08);  /* a de hoje que vai sair com o que está sendo escrito */
+  --day-now: linear-gradient(180deg, transparent, rgba(255, 233, 163, 0.13));
+  --day-picked: linear-gradient(180deg, transparent 10%, rgba(190, 206, 255, 0.16));
+  --could: rgba(238, 241, 248, 0.75);         /* quanto dava para gastar em cada dia */
+  --glow-pile: 0 0 10px rgba(255, 214, 110, 0.4);
+  --hang: rgba(190, 206, 255, 0.3);           /* o fio que segura a conta no dia */
+  --hang-tag: #1a2344;
+  --hang-tag-hover: #243059;
+  --hang-tag-line: rgba(143, 176, 255, 0.38);
+  --hang-tag-card: rgba(155, 123, 255, 0.6);
+  --hang-tag-paid: #10162d;
+  --hang-tag-now: #2c2a33;
+  --hang-tag-late: #2a1a30;
+  --late-line: rgba(255, 122, 133, 0.6);
+  --late-row: rgba(255, 122, 133, 0.06);
+  --late-row-line: rgba(255, 122, 133, 0.26);
+  --tube: linear-gradient(90deg, rgba(190, 206, 255, 0.13), rgba(190, 206, 255, 0.02) 30%, rgba(190, 206, 255, 0.02) 74%, rgba(190, 206, 255, 0.1));
+  --tube-line: rgba(190, 206, 255, 0.34);
+  --tube-rim: rgba(210, 222, 255, 0.75);      /* a boca do tubo é o limite */
+}
+
+@theme inline {
+  --color-could: var(--could);
+  --color-hang: var(--hang);
+  --color-hang-tag: var(--hang-tag);
+  --color-hang-tag-hover: var(--hang-tag-hover);
+  --color-hang-tag-line: var(--hang-tag-line);
+  --color-hang-tag-card: var(--hang-tag-card);
+  --color-hang-tag-paid: var(--hang-tag-paid);
+  --color-hang-tag-now: var(--hang-tag-now);
+  --color-hang-tag-late: var(--hang-tag-late);
+  --color-late-line: var(--late-line);
+  --color-late-row: var(--late-row);
+  --color-late-row-line: var(--late-row-line);
+  --color-tube-line: var(--tube-line);
+  --color-tube-rim: var(--tube-rim);
+}
+
+/* ---------- Lixeira e cópia de segurança (proposta aprovada em 27/12/2026) ----------
+   Na lixeira, cada item é uma bola de papel tingida pela cor do espaço (--c, posta no elemento), que desce a
+   rampa até cair no 30º dia. Na cópia, a porta de um cofre com um ferrolho por módulo. */
+:root {
+  --ball: #e2e9fc;                          /* o papel, antes da cor do espaço */
+  --ball-shade: #000000;
+  --ball-icon: #0d1530;
+  --ball-shadow: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.45));
+  --ball-open: drop-shadow(0 0 12px rgba(190, 208, 255, 0.75));
+  --ball-ring: #dfe6fb;
+  --ramp-1: rgba(42, 59, 120, 0.75);
+  --ramp-2: rgba(27, 38, 80, 0.7);
+  --ramp-3: rgba(58, 36, 64, 0.8);
+  --ramp-hole-1: #010207;
+  --ramp-hole-2: #0a0f22;
+  --scrap: #182041;                         /* a folha aberta, com as dobras do papel */
+  --scrap-fold: #a9c2ff;
+  --sh-scrap: inset 0 0 0 1px var(--line-strong), 0 30px 50px -24px #000;
+
+  --vault-door-1: #33457f;                  /* a porta, da luz para a sombra */
+  --vault-door-2: #18214a;
+  --vault-door-3: #0c1230;
+  --vault-rim-1: #8fa8ee;                   /* o aro de metal */
+  --vault-rim-2: #2b3868;
+  --vault-rim-3: #5a6fb5;
+  --vault-bolt-1: #f4f7ff;                  /* o ferrolho fechado */
+  --vault-bolt-2: #8fb0ff;
+  --vault-bolt-open: #27325e;
+  --vault-frame: #090e22;
+  --vault-gap: #02040c;
+  --vault-socket: #050816;
+  --vault-hub: #0b1026;
+  --vault-line: rgba(190, 206, 255, 0.4);
+  --vault-line-soft: rgba(190, 206, 255, 0.12);
+
+  --tile: rgba(143, 176, 255, 0.2);          /* o mosaico da restauração */
+  --tile-app: rgba(143, 176, 255, 0.4);
+  --tile-file: #9b7bff;                     /* a metade diferente, no arquivo */
+  --tile-hole: #050814;
+  --tile-hole-line: rgba(143, 176, 255, 0.55);
+  --tile-new: linear-gradient(180deg, #ffffff, #a9c2ff);
+  --tile-glow: 0 0 12px 1px rgba(150, 180, 255, 0.75);
+}
+
+@theme inline {
+  --color-ball-icon: var(--ball-icon);
+  --color-ball-ring: var(--ball-ring);
+  --color-scrap: var(--scrap);
+  --shadow-scrap: var(--sh-scrap);
+}
+
+/* ---------- Código (proposta do GitHub nos projetos, aprovada em 28/12/2026) ----------
+   A fita tem uma faixa por publicação e um traço por commit; a placa acende com o que está no ar; cada PR
+   é uma fita cassete, e as que esperam a vez ficam em pé, só com a lombada. */
+:root {
+  --code-tape: linear-gradient(180deg, #070b1a, #0b1024 60%, #0d1329);
+  --sh-code-tape: inset 0 2px 10px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.055), 0 1px 0 rgba(190, 206, 255, 0.1);
+  --code-line: rgba(143, 176, 255, 0.2);
+  --code-seam: rgba(143, 176, 255, 0.16);
+  --code-tint: rgba(143, 176, 255, 0.1);
+  --code-tint-line: rgba(143, 176, 255, 0.3);
+  --code-picked: rgba(143, 176, 255, 0.13);
+  --code-picked-line: rgba(190, 206, 255, 0.3);
+  --code-hollow: #0d1329;
+  --code-stroke: linear-gradient(180deg, #5f86ea, #a9c2ff 50%, #5f86ea);
+  --code-stroke-live: linear-gradient(180deg, #d9b04e, #fff1c4 50%, #d9b04e);
+  --glow-stroke: 0 0 12px rgba(255, 214, 110, 0.5);
+
+  --sign-frame: linear-gradient(165deg, #5a6aa8, #2a3460 30%, #1a2245 70%, #33407a);
+  --sh-sign: 0 24px 34px -18px #000, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --sign-off: linear-gradient(180deg, #0a0f22, #10173a);
+  --sign-on: radial-gradient(76% 96% at 50% 52%, #8a6a26, #4a3614 56%, #22190f);
+  --sign-word: #27315c;
+  --sign-word-on: #fff4cf;
+  --glow-sign-word: 0 0 5px #ffe08a, 0 0 20px rgba(255, 205, 90, 0.85), 0 0 44px rgba(255, 190, 70, 0.6);
+  --sign-halo: radial-gradient(closest-side, rgba(255, 214, 110, 0.2), transparent);
+  --sign-shine: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02));
+  --plaque: #1a2349;
+  --plaque-late: #331d33;
+  --plaque-late-line: rgba(255, 122, 133, 0.5);
+  --plaque-string: #7f8dc0;
+
+  --k7-shell-1: #3c4a86;                    /* a caixa de plástico */
+  --k7-shell-2: #222c58;
+  --k7-shell-3: #141a37;
+  --k7-rim: rgba(190, 206, 255, 0.32);
+  --k7-rim-soft: rgba(190, 206, 255, 0.16);
+  --k7-screw: #6b7bb8;
+  --k7-foot: #1c2549;
+  --k7-hole: #070a17;
+  --k7-window: #0a0e1f;
+  --k7-reel: #5b4a58;                       /* a fita enrolada */
+  --k7-hub: #dfe6fb;
+  --k7-label-1: #34427c;                    /* a etiqueta: esperando os testes */
+  --k7-label-2: #253061;
+  --k7-ready-1: #cfdcff;                    /* clara: já pode entrar */
+  --k7-ready-2: #8fb0ff;
+  --k7-late-1: #4a2c4a;                     /* avermelhada: um teste falhou */
+  --k7-late-2: #33203c;
+  --k7-late-text: #ffe3e6;
+  --k7-shadow: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.45));
+  --spine: linear-gradient(180deg, #26305e, #161d3d 60%, #1b2348);
+  --spine-edge: #4a5b9c;
+}
+
+@theme inline {
+  --color-code-line: var(--code-line);
+  --color-code-seam: var(--code-seam);
+  --color-code-tint: var(--code-tint);
+  --color-code-tint-line: var(--code-tint-line);
+  --color-plaque-string: var(--plaque-string);
+  --color-spine-edge: var(--spine-edge);
+  --color-k7-late-text: var(--k7-late-text);
+}
+
+/* ---------- Ideias (proposta aprovada em 28/12/2026) ----------
+   A câmera guarda, o varal mostra e a foto se revela. O papel é escuro até as três respostas; aí a moldura
+   fica clara (`print-light` troca também as cores do texto que está dentro). As seis cores de cada foto são,
+   na ordem: alto do céu, horizonte, sol, longe, meio e perto; quem as lê é `ideas/photo.ts`. */
+:root {
+  --photo-cyan: #0c3f63 #8fe9f0 #fff2c6 #2585a3 #0d4a66 #06202f;
+  --photo-blue: #16307f #a9c4ff #fff0cf #4a70d8 #2546a3 #0a1438;
+  --photo-violet: #33207c #dcbcff #ffe3bf #7d5ce0 #4a30a0 #150b38;
+  --photo-magenta: #6a1857 #ffc0df #fff0c9 #d25aa8 #8c2a70 #2a0824;
+  --photo-light: #ffffff #f4f8ff #f3a0cd;             /* reflexo e estrelas, vela, areia ao sol */
+  --photo-veil: #0f1636 #141d40 #0c1126 #7f8082;      /* o escuro de quem ainda não se revelou, e o cinza da parada */
+  --photo-blank: #0d132c;
+
+  --cam: linear-gradient(180deg, #34427f, #212b58 42%, #151c3e);
+  --sh-cam: inset 0 1.5px 0 rgba(200, 214, 255, 0.5), inset 0 -10px 18px -8px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(150, 172, 255, 0.16), 0 30px 44px -26px #000;
+  --cam-foot: linear-gradient(180deg, #0d1230, #1a2249);
+  --sh-cam-foot: inset 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(170, 190, 255, 0.13);
+  --cam-slot: #02040c;
+  --sh-cam-slot: 0 1px 0 rgba(170, 190, 255, 0.28), inset 0 2px 3px #000;
+  --cam-viewer: #080c20;
+  --sh-cam-viewer: inset 0 2px 6px #000, 0 1px 0 rgba(180, 200, 255, 0.2);
+  --cam-field: #0c1230;
+  --cam-field-line: rgba(160, 182, 255, 0.24);
+  --cam-flash: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.17) 0 2px, transparent 2px 5px), linear-gradient(160deg, #cfdcff, #7f93cf 55%, #aebeed);
+  --cam-flash-rim: #10173a;
+  --cam-burst: rgba(226, 235, 255, 0.62);
+  --lens-body-1: #7b8ed6;
+  --lens-body-2: #2c386f;
+  --lens-body-3: #10163a;
+  --lens-rim: #b9c9ff;
+  --lens-ring: #0a0f2a;
+  --lens-metal-1: #d7e2ff;
+  --lens-metal-2: #4a5996;
+  --lens-metal-3: #0c1130;
+  --lens-glass-1: #6f7bff;
+  --lens-glass-2: #2b2f9a;
+  --lens-glass-3: #0b0f33;
+  --lens-glass-4: #03050f;
+  --lens-pink: #f7a6dc;
+  --lens-cyan: #8de6f8;
+
+  --wire: #a9b8e8;
+  --wire-shade: rgba(4, 6, 15, 0.55);
+  --print: linear-gradient(168deg, #27315f, #1a2146);
+  --sh-print: inset 0 1px 0 rgba(190, 206, 255, 0.32), inset 0 0 0 1px rgba(160, 180, 255, 0.1), 0 18px 20px -12px rgba(0, 0, 0, 0.8);
+  --print-light: linear-gradient(168deg, #ffffff, #dfe7ff);
+  --sh-print-light: inset 0 1px 0 #ffffff, 0 18px 24px -12px rgba(0, 0, 0, 0.8);
+  --print-open: linear-gradient(172deg, #27315f, #171e41 60%, #131938);
+  --sh-print-open: inset 0 1px 0 rgba(190, 206, 255, 0.4), inset 0 0 0 1px rgba(160, 180, 255, 0.13), 0 40px 60px -30px #000;
+  --print-open-light: linear-gradient(172deg, #ffffff, #e9eeff 60%, #dae3ff);
+  --sh-print-open-light: inset 0 1px 0 #ffffff, 0 40px 70px -30px rgba(120, 152, 255, 0.5);
+  --print-bar: rgba(170, 190, 255, 0.24);   /* os três tracinhos: um por resposta */
+  --print-bar-on: #b4c8ff;
+  --print-mark: #a9c2ff;
+  --on-print-mark: #0a1534;
+  --sh-print-now: 0 0 0 2px #05070f, 0 0 0 4px #a9c2ff, 0 20px 34px -10px rgba(91, 140, 255, 0.65);
+
+  --film: #060918;
+  --film-hole: #28325f;
+  --film-shade: linear-gradient(180deg, transparent, rgba(4, 7, 20, 0.86) 62%);
+}
+
+@theme inline {
+  --color-photo-blank: var(--photo-blank);
+  --color-cam-slot: var(--cam-slot);
+  --color-cam-viewer: var(--cam-viewer);
+  --color-cam-field: var(--cam-field);
+  --color-cam-field-line: var(--cam-field-line);
+  --color-print-bar: var(--print-bar);
+  --color-print-bar-on: var(--print-bar-on);
+  --color-print-mark: var(--print-mark);
+  --color-on-print-mark: var(--on-print-mark);
+  --shadow-cam-slot: var(--sh-cam-slot);
+  --shadow-cam-viewer: var(--sh-cam-viewer);
+}
+
+/* ---------- Biblioteca (proposta aprovada em 28/12/2026) ----------
+   A banca, as capas e a estante. Cada espaço tem três cores de capa (viva, clara e funda); a tinta e o gelo são
+   de todas. Quem escolhe a combinação é `library/cover.ts`. */
+:root {
+  --cover-cyan-1: #35d0ea;
+  --cover-cyan-2: #c4f4fb;
+  --cover-cyan-3: #0a4460;
+  --cover-blue-1: #739dff;
+  --cover-blue-2: #d6e2ff;
+  --cover-blue-3: #1a2f8a;
+  --cover-violet-1: #a98fff;
+  --cover-violet-2: #e4dcff;
+  --cover-violet-3: #33208a;
+  --cover-magenta-1: #f283c8;
+  --cover-magenta-2: #ffdcf0;
+  --cover-magenta-3: #6d1656;
+  --cover-ink: #0b1130;
+  --cover-ice: #f2f5ff;
+  --cover-on-deep: #ffffff;
+  --sh-cover: inset 0 0 0 0.5px rgba(0, 0, 0, 0.4), 0 12px 16px -6px rgba(0, 0, 0, 0.75);
+  --sh-cover-watch: 0 0 0 4px #05070f, 0 0 0 5px #46538c, 0 14px 16px -4px rgba(0, 0, 0, 0.8);
+  --sh-cover-now: 0 0 0 2px #05070f, 0 0 0 4px #a9c2ff, 0 20px 34px -8px rgba(91, 140, 255, 0.7);
+  --sh-cover-focus: 0 0 0 2px #05070f, 0 0 0 5px var(--accent);
+  --sh-cover-big: inset 0 0 0 0.5px rgba(0, 0, 0, 0.4), 1px 1px 0 #d9e0f5, 2px 2px 0 #aab4d6, 3px 3px 0 #d9e0f5, 4px 4px 0 #8d99c2, 5px 5px 0 #d9e0f5, 18px 28px 40px -8px rgba(0, 0, 0, 0.85);
+  --sh-cover-big-watch: 0 0 0 7px #05070f, 0 0 0 8px #5a68a8, 0 34px 40px -16px #000;
+  --disc: #0c1230;
+  --disc-rim: #6b7bb8;
+  --disc-hole: #070a18;
+  --stamp: #ffffff;
+  --stamp-ground: rgba(11, 17, 48, 0.82);
+
+  --wide-key: linear-gradient(180deg, #2c3768, #1c2449);
+  --sh-wide-key: inset 0 1.5px 0 rgba(200, 214, 255, 0.38), inset 0 0 0 1px rgba(150, 172, 255, 0.13), 0 5px 0 #0b1029, 0 10px 14px -4px #000;
+  --sh-wide-key-down: inset 0 1.5px 0 rgba(200, 214, 255, 0.3), 0 1px 0 #0b1029;
+  --stand: linear-gradient(180deg, #1d2650, #10163a 120px, #0b1029);
+  --sh-stand: inset 0 1px 0 rgba(190, 206, 255, 0.34), inset 0 0 0 1px rgba(150, 172, 255, 0.12), 0 36px 50px -34px #000;
+  --stand-bay: radial-gradient(90% 260px at 50% 0, rgba(150, 180, 255, 0.2), transparent), repeating-linear-gradient(180deg, rgba(150, 172, 255, 0.055) 0 2px, rgba(0, 0, 0, 0.2) 2px 3px, transparent 3px 21px);
+  --shelf: linear-gradient(180deg, #3a4783, #232d5c 5px, #1a2249 60%, #141a3b);
+  --sh-shelf: inset 0 1px 0 rgba(200, 214, 255, 0.42), 0 14px 18px -8px #000;
+  --awning-light-1: #a9b8e6;
+  --awning-light-2: #eef2ff;
+  --awning-light-3: #b9c6ec;
+  --awning-light-4: #d5def8;
+  --awning-dark-1: #22348f;
+  --awning-dark-2: #4c74f0;
+  --awning-dark-3: #2c479f;
+  --awning-dark-4: #3a5cc9;
+  --bookcase-foot: linear-gradient(180deg, #3a4783, #232d5c 4px, #171e42);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #070a14 0%, var(--bg-2) 45%, var(--bg) 100%) fixed;
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  ::placeholder {
+    color: var(--text-3);
+  }
+  ::selection {
+    background: rgba(91, 140, 255, 0.35);
+  }
+}
+
+/* ---------- Utilities da identidade ---------- */
+
+/* Vidro padrão: cards, sidebar, barras, widgets */
+@utility glass {
+  background: var(--surface-sheen), var(--surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-glass);
+}
+
+/* Vidro forte: ⌘K, captura rápida, modais e sheets (áreas de leitura) */
+@utility glass-strong {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), var(--surface-strong);
+  -webkit-backdrop-filter: blur(var(--blur-modal)) saturate(170%);
+  backdrop-filter: blur(var(--blur-modal)) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--sh-modal);
+}
+
+/* Item de navegação ativo (sidebar, abas principais) */
+@utility nav-active {
+  color: var(--text-1);
+  background: linear-gradient(90deg, rgba(91, 140, 255, 0.24), rgba(155, 123, 255, 0.08));
+  box-shadow: var(--glow-active);
+}
+
+/* Onde você está agora (sidebar), em amarelo */
+@utility nav-now {
+  color: var(--text-1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 233, 163, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(255, 233, 163, 0.3), 0 10px 22px -10px rgba(255, 214, 110, 0.6);
+}
+
+/* Cartão novo. Opaco o bastante para dispensar o desfoque; a borda é um degradê. */
+@utility pane {
+  position: relative;
+  border-radius: var(--r-panel);
+  background: var(--card);
+  box-shadow: var(--sh-card);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--edge);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+/* Botão claro em pílula */
+@utility btn-pill {
+  background: var(--pill);
+  color: var(--text-on-light);
+  box-shadow: var(--sh-pill);
+}
+
+/* Deslizar para concluir: o trilho que se enche e o botão redondo */
+@utility slide-fill {
+  background: var(--slide);
+}
+@utility slide-knob {
+  background: var(--pill);
+  color: var(--on-step);
+  box-shadow: var(--sh-knob);
+}
+
+/* Preenchimento de progresso: na horizontal e na vertical */
+@utility step {
+  background: var(--step);
+}
+@utility step-up {
+  background: var(--step-up);
+}
+
+/* Brilho dos pontos do letreiro */
+@utility led-glow {
+  color: var(--lume);
+  filter: drop-shadow(var(--glow-led));
+}
+@utility led-glow-cool {
+  color: var(--led-cool);
+  filter: drop-shadow(var(--glow-led-cool));
+}
+
+@utility led-glow-late {
+  color: var(--danger-soft);
+  filter: drop-shadow(var(--glow-led-late));
+}
+
+/* A linha de um projeto: o que passou some à esquerda, o trecho parado é tracejado, e o que falta até
+   o próximo marco fica aceso em amarelo só no primeiro da lista. */
+@utility rail-past {
+  background: linear-gradient(90deg, transparent, var(--agenda-bar-past) 18%);
+}
+@utility rail-quiet {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warning) 65%, transparent) 0 5px, transparent 5px 11px),
+    var(--agenda-tray);
+}
+@utility rail-now {
+  background: linear-gradient(90deg, var(--lume), color-mix(in srgb, var(--lume) 55%, transparent));
+  box-shadow: var(--glow-lume);
+}
+/* Nome escrito por cima das linhas da régua */
+@utility halo {
+  text-shadow: 0 0 3px var(--bg-2), 0 0 3px var(--bg-2), 0 0 5px var(--bg-2), 0 0 8px var(--bg-2);
+}
+
+/* Roadmap: a haste do marco, a previsão do ritmo, o que passa da data e a estrada em pé do celular */
+@utility stem {
+  background: var(--stem);
+}
+@utility stem-done {
+  background: var(--stem-done);
+}
+@utility forecast {
+  background: var(--forecast);
+}
+@utility over {
+  background: var(--over);
+}
+@utility ladder {
+  background: var(--ladder);
+}
+@utility ladder-past {
+  background: var(--ladder-past);
+}
+/* Decisões e documentos */
+@utility fork-wash {
+  background: var(--fork-wash);
+}
+@utility option-on {
+  background: var(--option-on);
+  box-shadow: var(--sh-option-on);
+}
+@utility doc-sheet {
+  background: radial-gradient(130% 120px at 0 0, color-mix(in srgb, var(--c) 17%, transparent), transparent 70%), var(--doc);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 color-mix(in srgb, var(--c) 46%, transparent),
+    0 -12px 22px -16px #000;
+}
+@utility pocket {
+  background: var(--pocket);
+  box-shadow: var(--sh-pocket);
+}
+@utility pocket-open {
+  box-shadow: inset 0 0 0 2px var(--lume), var(--glow-lume);
+}
+
+/* A folha do mural e a página larga da nota */
+@utility note-sheet {
+  background: radial-gradient(130% 80% at 0 0, color-mix(in srgb, var(--c) 17%, transparent), transparent 66%), var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 color-mix(in srgb, var(--c) 40%, transparent),
+    0 18px 30px -24px #000;
+}
+@utility note-sheet-up {
+  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 1px 0 var(--c), 0 22px 34px -22px #000;
+}
+@utility note-paper {
+  background: radial-gradient(90% 380px at 0 0, color-mix(in srgb, var(--c) 15%, transparent), transparent 72%), var(--paper);
+}
+/* A folha em branco: tracejada enquanto espera, amarela enquanto se escreve */
+@utility note-blank {
+  background: var(--blank);
+  border: 1.5px dashed var(--blank-line);
+  &:hover {
+    border-color: var(--blank-line-hover);
+  }
+  &:focus-within {
+    background: var(--blank-on);
+    border: 1.5px solid var(--blank-line-on);
+  }
+}
+/* A revisão: o poço do meio (cartão próprio no celular), o bilhete a decidir e a barra desta semana */
+@utility well {
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@utility well-pane {
+  background: var(--well-pane);
+}
+@utility slip {
+  background: radial-gradient(120% 90% at 0 0, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%), var(--slip);
+  box-shadow: inset 0 0 0 1px var(--slip-line), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 22px 34px -20px #000;
+}
+@utility bar-now {
+  background: var(--bar-now);
+  box-shadow: var(--glow-bar);
+}
+
+/* A corda de um hábito. `--a` e `--b`, de 0% a 100%, são o quanto ela está acesa no começo e no fim. */
+@utility rope {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--rope-to) var(--a), var(--rope-from)), color-mix(in oklab, var(--rope-to) var(--b), var(--rope-from)));
+  box-shadow: var(--sh-rope), 0 0 22px -5px color-mix(in srgb, var(--rope-glow) var(--b), transparent);
+}
+@utility rope-flat {
+  background: color-mix(in oklab, var(--rope-to) var(--b), var(--rope-from));
+}
+@utility rope-fade {
+  mask: linear-gradient(90deg, transparent, #000 var(--fade, 46px));
+}
+/* O dia de hoje: preso na corda ou esperando */
+@utility knot {
+  background: var(--knot);
+  color: var(--on-step);
+  box-shadow: var(--sh-knot);
+}
+@utility knot-hover {
+  background: var(--knot-hover);
+}
+@utility knot-open {
+  background: var(--knot-open);
+  color: var(--lume);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lume) 60%, transparent);
+}
+@utility knot-open-hover {
+  background: var(--knot-open-hover);
+  box-shadow: inset 0 0 0 1.5px var(--lume), 0 0 22px -4px color-mix(in srgb, var(--lume) 55%, transparent);
+}
+
+/* A barra de treino. As anilhas ficam em pé; com `--side: 180deg`, deitadas (lista do celular). */
+@utility plate {
+  background: linear-gradient(var(--side, 90deg), var(--plate-1), var(--plate-2) 26%, var(--plate-3));
+  box-shadow: var(--sh-plate);
+}
+@utility plate-done {
+  background: linear-gradient(var(--side, 90deg), var(--plate-done-1), var(--plate-done-2) 26%, var(--plate-done-3));
+  box-shadow: var(--sh-plate-done);
+}
+@utility plate-now {
+  background: linear-gradient(var(--side, 90deg), var(--plate-now-1), var(--plate-now-2) 26%, var(--plate-now-3));
+  box-shadow: var(--sh-plate-now);
+}
+@utility plate-todo {
+  background: var(--plate-todo);
+  box-shadow: inset 0 0 0 1.5px var(--plate-line);
+}
+@utility plate-plan {
+  background: var(--plate-plan);
+  box-shadow: inset 0 0 0 1.5px var(--plate-plan-line);
+}
+@utility metal {
+  background: linear-gradient(180deg, var(--metal-1), var(--metal-2) 42%, var(--metal-3));
+}
+@utility metal-side {
+  background: linear-gradient(90deg, var(--metal-1), var(--metal-2) 42%, var(--metal-3));
+}
+@utility dial {
+  background: radial-gradient(circle, var(--dial-1) 20%, var(--dial-2) 79%, var(--dial-3) 81%, var(--dial-4) 90%, var(--dial-5) 100%);
+  box-shadow: inset 0 0 0 1px var(--slip-line);
+}
+
+/* O que já foi comido, na régua do dia */
+@utility meter-done {
+  background: var(--meter-done);
+}
+/* A refeição de agora acende em volta do prato; o prato grande tem sombra */
+@utility dish-glow {
+  filter: drop-shadow(var(--glow-dish));
+}
+@utility dish-shadow {
+  filter: drop-shadow(var(--sh-dish));
+}
+
+/* A cor do dinheiro, para a moeda, o rolo e o ponto da legenda que estiverem dentro */
+@utility cash-free {
+  --coin: var(--coin-free);
+  --roll: var(--roll-free);
+  --ink: var(--cash-free-ink);
+}
+@utility cash-bill {
+  --coin: var(--coin-bill);
+  --roll: var(--roll-bill);
+  --ink: var(--blue);
+}
+@utility cash-day {
+  --coin: var(--coin-day);
+  --roll: var(--roll-day);
+  --ink: var(--cyan);
+}
+@utility cash-card {
+  --coin: var(--coin-card);
+  --roll: var(--roll-card);
+  --ink: var(--violet);
+}
+@utility cash-now {
+  --coin: var(--coin-now);
+  --ink: var(--lume);
+}
+@utility cash-dot {
+  background: var(--ink);
+}
+/* A moeda de lado. A última da pilha mostra a face; pequena (celular), perde o volume. */
+@utility coin {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 4px / 45%;
+  background: var(--coin);
+  box-shadow: var(--sh-coin);
+  @media (width < 48rem) {
+    border-radius: 2px;
+    box-shadow: var(--sh-coin-small);
+  }
+}
+@utility coin-face {
+  &:last-child::before {
+    content: '';
+    position: absolute;
+    inset: -3px 0 auto;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coin-face);
+    box-shadow: var(--coin-rim);
+    @media (width < 48rem) {
+      top: -1.5px;
+      height: 3px;
+    }
+  }
+}
+/* Só o contorno: o que não vai existir e o que está saindo */
+@utility coin-hole {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 4px / 45%;
+  background: var(--coin-hole);
+  box-shadow: inset 0 0 0 1px var(--coin-hole-line);
+}
+@utility coin-leaving {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 4px / 45%;
+  background: var(--coin-leaving);
+  box-shadow: inset 0 0 0 1.2px var(--lume);
+}
+/* Moedas em pé num tubo ou numa fatura: `--one` é a altura de uma */
+@utility coins {
+  background: repeating-linear-gradient(0deg, var(--coin-groove) 0 1.5px, var(--coin-shine) 1.5px 2.5px, transparent 2.5px var(--one, 8px)), var(--coin);
+}
+/* O rolo deitado, com as ranhuras das moedas */
+@utility roll {
+  position: relative;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, var(--coin-groove) 5px 6.5px), var(--roll);
+  box-shadow: var(--sh-roll);
+}
+@utility pile-fade {
+  mask: linear-gradient(transparent, #000 26px);
+}
+@utility pile-now {
+  filter: drop-shadow(var(--glow-pile));
+}
+@utility day-now {
+  background: var(--day-now);
+}
+@utility day-picked {
+  background: var(--day-picked);
+}
+@utility tube {
+  background: var(--tube);
+}
+
+/* Ideias. O corpo da câmera, com a fenda por onde a foto sai. */
+@utility cam {
+  background: var(--cam);
+  box-shadow: var(--sh-cam);
+}
+@utility cam-foot {
+  background: var(--cam-foot);
+  box-shadow: var(--sh-cam-foot);
+}
+@utility cam-flash {
+  background: var(--cam-flash);
+  box-shadow: inset 0 0 0 3px var(--cam-flash-rim), 0 1px 0 rgba(190, 206, 255, 0.4);
+}
+/* A foto no varal e, com `print-open`, na mão. Clara, as cores do texto trocam junto. */
+@utility print {
+  background: var(--print);
+  box-shadow: var(--sh-print);
+}
+@utility print-open {
+  background: var(--print-open);
+  box-shadow: var(--sh-print-open);
+}
+@utility print-light {
+  --text-1: #131a36;
+  --text-2: #46507a;
+  --text-3: #5a648c;
+  --text-link: #2647b8;
+  --warning-text: #7a4a00;
+  --divider: rgba(20, 34, 90, 0.15);
+  --line-strong: rgba(20, 34, 90, 0.24);
+  --line-field: rgba(20, 34, 90, 0.24);
+  --field: rgba(255, 255, 255, 0.7);
+  --hover: rgba(28, 48, 120, 0.08);
+  --fill-strong: rgba(28, 48, 120, 0.12);
+  --pill: linear-gradient(180deg, #2c3a78, #141b3e);
+  --text-on-light: #ffffff;
+  --sh-pill: 0 12px 22px -12px rgba(20, 30, 80, 0.9);
+  --print: var(--print-light);
+  --sh-print: var(--sh-print-light);
+  --print-open: var(--print-open-light);
+  --sh-print-open: var(--sh-print-open-light);
+  --print-bar: rgba(20, 34, 90, 0.2);
+  --print-bar-on: #3d62d8;
+  --print-mark: #3d62d8;
+  --on-print-mark: #ffffff;
+  color: var(--text-1);
+}
+@utility print-now {
+  box-shadow: var(--sh-print-now);
+}
+/* O pregador, na cor do espaço (`--c`) */
+@utility peg {
+  border-radius: 3.5px;
+  background: linear-gradient(rgba(5, 8, 22, 0.6), rgba(5, 8, 22, 0.6)) 0 12px / 100% 2.5px no-repeat,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34), transparent 38% 74%, rgba(0, 0, 0, 0.34)), var(--c);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6);
+}
+/* O filme do que saiu do papel, com os furos em cima e embaixo */
+@utility film {
+  background: repeating-linear-gradient(90deg, var(--film-hole) 0 13px, transparent 13px 25px) 8px 7px / calc(100% - 16px) 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--film-hole) 0 13px, transparent 13px 25px) 8px calc(100% - 7px) / calc(100% - 16px) 9px no-repeat, var(--film);
+  box-shadow: inset 0 0 0 1px rgba(160, 180, 255, 0.13);
+}
+@utility film-shade {
+  background: var(--film-shade);
+}
+
+/* Biblioteca. A tecla larga de um atalho, com a letra na cor do espaço (`--c`) */
+@utility wide-key {
+  border-radius: 14px;
+  background: var(--wide-key);
+  box-shadow: var(--sh-wide-key);
+  transition: transform 0.12s, box-shadow 0.12s;
+  &:focus-visible {
+    box-shadow: var(--focus-ring);
+  }
+}
+@utility wide-key-down {
+  transform: translateY(4px);
+  box-shadow: var(--sh-wide-key-down);
+}
+@utility key-face {
+  background: var(--c, var(--chart-other));
+  color: var(--cover-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+@utility stand {
+  background: var(--stand);
+  box-shadow: var(--sh-stand);
+}
+@utility stand-bay {
+  background: var(--stand-bay);
+}
+@utility awning {
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.6));
+}
+@utility shelf-board {
+  background: var(--shelf);
+  box-shadow: var(--sh-shelf);
+}
+/* A capa: `--ground` e `--ink` são as cores, `--title` e `--lines` o corpo do título. O anel de escolhida ou de
+   foco (`--ring`) toma o lugar da sombra. */
+@utility cover {
+  background: var(--ground);
+  color: var(--ink);
+  border-radius: 3px 5px 5px 3px;
+  box-shadow: var(--ring, var(--cover-shadow, var(--sh-cover)));
+}
+@utility cover-read {
+  aspect-ratio: 3 / 4;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.26), rgba(255, 255, 255, 0.28) 3%, rgba(255, 255, 255, 0) 8%), linear-gradient(115deg, rgba(255, 255, 255, 0.2), transparent 34%);
+    pointer-events: none;
+  }
+}
+@utility cover-watch {
+  --cover-shadow: var(--sh-cover-watch);
+  aspect-ratio: 160 / 112;
+  border-radius: 9px;
+}
+@utility cover-listen {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+@utility cover-sleeve {
+  background: var(--ground);
+}
+@utility cover-disc {
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.6));
+}
+@utility cover-title {
+  position: absolute;
+  inset: 8cqw 7cqw auto 8cqw;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  font-family: var(--font-display);
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  [data-cover="watch"] > & {
+    inset: 41cqw 6cqw auto;
+    color: var(--cover-on-deep);
+  }
+}
+@utility cover-now {
+  --ring: var(--sh-cover-now);
+}
+@utility cover-focus {
+  --ring: var(--sh-cover-focus);
+}
+/* Na mão: a revista ganha as folhas ao lado, a tela a moldura, e o disco só a sombra da capa */
+@utility cover-big {
+  --cover-shadow: var(--sh-cover-big);
+  &[data-cover="watch"] {
+    --cover-shadow: var(--sh-cover-big-watch);
+  }
+  &[data-cover="listen"] {
+    --cover-shadow: 0 24px 36px -10px #000;
+  }
+}
+@utility cover-turned {
+  transform: rotateY(-9deg) rotateX(2deg);
+}
+@utility stamp {
+  border: 3px solid var(--stamp);
+  border-radius: 7px;
+  outline: 2px solid var(--stamp);
+  outline-offset: 3px;
+  background: var(--stamp-ground);
+  color: var(--stamp);
+}
+/* A lombada, com a faixa na segunda cor da capa */
+@utility book-spine {
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.26), transparent 16% 80%, rgba(0, 0, 0, 0.3)), linear-gradient(var(--band), var(--band)) 0 12px / 100% 7px no-repeat, var(--ground);
+  color: var(--ink);
+  box-shadow: var(--ring, 3px 0 6px -2px rgba(0, 0, 0, 0.6));
+}
+@utility bookcase-foot {
+  background: var(--bookcase-foot);
+  box-shadow: inset 0 1px 0 rgba(200, 214, 255, 0.42);
+}
+/* A tecla de um atalho no Dashboard: afunda ao tocar. `--c` é a cor do espaço */
+@utility keycap {
+  border-radius: 20px;
+  background: radial-gradient(90% 70% at 30% 0%, rgba(255, 255, 255, 0.17), transparent 70%),
+    color-mix(in oklab, var(--c, var(--chart-other)) 28%, var(--bg-2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -4px 0 rgba(5, 8, 24, 0.4), 0 12px 18px -12px rgba(0, 0, 0, 0.9);
+}
+@utility keycap-lit {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(5, 8, 24, 0.4), 0 0 24px -6px color-mix(in srgb, var(--c, var(--chart-other)) 80%, transparent);
+}
+@utility keycap-down {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -2px 0 rgba(5, 8, 24, 0.4);
+}
+
+/* Código. A fita, os traços e a placa do estúdio. */
+@utility code-tape {
+  background: var(--code-tape);
+  box-shadow: var(--sh-code-tape);
+}
+@utility code-picked {
+  background: var(--code-picked);
+  box-shadow: inset 0 0 0 1px var(--code-picked-line);
+}
+@utility code-stroke {
+  background: var(--code-stroke);
+}
+@utility code-stroke-live {
+  background: var(--code-stroke-live);
+  box-shadow: var(--glow-stroke);
+}
+/* Vazado: ainda não foi ao ar. `--stroke` é a cor do contorno. */
+@utility code-stroke-open {
+  background: var(--code-hollow);
+  box-shadow: inset 0 0 0 1.5px var(--stroke, var(--blue-soft));
+}
+@utility sign-frame {
+  background: var(--sign-frame);
+  box-shadow: var(--sh-sign);
+}
+@utility sign-glass {
+  background: var(--sign-off);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.8);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 54%;
+    background: var(--sign-shine);
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
+  }
+}
+@utility sign-glass-on {
+  background: var(--sign-on);
+}
+@utility sign-word {
+  color: var(--sign-word);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+@utility sign-word-on {
+  color: var(--sign-word-on);
+  text-shadow: var(--glow-sign-word);
+}
+@utility sign-halo {
+  border-radius: 50%;
+  background: var(--sign-halo);
+}
+@utility plaque {
+  background: var(--plaque);
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 14px 20px -12px #000;
+}
+@utility plaque-late {
+  background: var(--plaque-late);
+  box-shadow: inset 0 0 0 1px var(--plaque-late-line), 0 14px 20px -12px #000;
+}
+@utility spine {
+  background: linear-gradient(90deg, var(--spine-edge) 12px, transparent 12px), var(--spine);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* O que não coube some aos poucos: no fim da fileira ou no pé da folha */
+@utility fade-end {
+  mask: linear-gradient(90deg, #000 calc(100% - 34px), transparent);
+}
+@utility fade-foot {
+  mask: linear-gradient(#000 calc(100% - 34px), transparent);
+}
+
+/* Rótulo em caixa alta (eyebrow) */
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Números de métricas e tabelas */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luz ambiente: até 5 por tela, atrás do conteúdo, aria-hidden.
+   Uso: <div class="orb" style="--orb: 91 140 255; top:-280px; left:120px"></div> */
+@utility orb {
+  position: absolute;
+  width: 720px;
+  height: 720px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(var(--orb) / 0.55) 0%, rgb(var(--orb) / 0) 66%);
+  filter: blur(var(--blur-orb));
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Uma linha por hora na coluna do dia: 48 px, como HOUR_PX em features/calendar/week.ts. */
+@utility agenda-lines {
+  background-image: repeating-linear-gradient(180deg, transparent 0 47px, var(--divider) 47px 48px);
+}
+
+/* Um item da agenda. `--c` é a cor do espaço; o que passou apaga e o de agora ganha contorno amarelo. */
+@utility agenda-item {
+  background: color-mix(in srgb, var(--c) 20%, var(--agenda));
+  box-shadow: inset 3px 0 0 var(--c), inset 0 0 0 1px color-mix(in srgb, var(--c) 26%, transparent);
+  &:hover {
+    background: color-mix(in srgb, var(--c) 30%, var(--agenda));
+  }
+  &[data-kind='google'] {
+    background: var(--agenda-item);
+    box-shadow: inset 3px 0 0 var(--c), inset 0 0 0 1px var(--line);
+  }
+  &[data-kind='task'] {
+    background: var(--agenda-item);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  &[data-moment='past'] {
+    background: var(--agenda-past);
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--c) 55%, var(--agenda));
+  }
+  &[data-kind='task'][data-moment='past'] {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  &[data-moment='now'] {
+    box-shadow: inset 3px 0 0 var(--c), inset 0 0 0 1.5px var(--lume), var(--glow-lume);
+  }
+  &[data-kind='task'][data-moment='now'] {
+    box-shadow: inset 0 0 0 1.5px var(--lume), var(--glow-lume);
+  }
+}
+
+/* A bola de papel da lixeira. */
+@utility paper-ball {
+  --ball-tint: color-mix(in srgb, var(--c) 42%, var(--ball));
+  filter: var(--ball-shadow);
+  &:hover {
+    filter: var(--ball-shadow) brightness(1.12);
+  }
+  &[aria-pressed='true'] {
+    filter: var(--ball-open);
+  }
+}
+
+/* Esqueleto de carregamento */
+@utility skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05) 100%) 0 0 / 200% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------- Preferências do sistema ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-solid);
+  }
+  .pane {
+    background: var(--surface-solid);
+  }
+  .orb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

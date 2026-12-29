@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tipos, lint, formato, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prettier --check .
+      - run: npm run test
+      - run: npm run build
+
+  e2e:
+    name: Banco (RLS) e jornadas ponta a ponta
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # As portas do Supabase local ficam na faixa que o Linux usa para conexões de saída: sem a
+      # reserva, um download pode tomar uma delas e o banco não sobe ("address already in use").
+      - name: Reservar as portas do Supabase local
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54420-54429
+
+      # Supabase local no Docker do runner: Postgres, Auth, API e Mailpit (o link mágico chega lá).
+      - name: Supabase local
+        run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta
+      - name: Testes do banco (pgTAP)
+        run: npm run test:db
+
+      # As chaves do Supabase local são as de demonstração, iguais em toda máquina.
+      - name: Variáveis do app
+        run: |
+          npx supabase status -o env > "$RUNNER_TEMP/supabase.env"
+          value() { grep "^$1=" "$RUNNER_TEMP/supabase.env" | cut -d= -f2- | tr -d '"'; }
+          {
+            echo "VITE_SUPABASE_URL=$(value API_URL)"
+            echo "VITE_SUPABASE_ANON_KEY=$(value ANON_KEY)"
+            echo "MAILPIT_URL=$(value MAILPIT_URL)"
+          } >> "$GITHUB_ENV"
+
+      - name: Navegador do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Jornadas (Playwright + axe)
+        run: npm run e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
