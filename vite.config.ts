@@ -5,11 +5,21 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
-export default defineConfig({
+const src = fileURLToPath(new URL('./src', import.meta.url))
+
+export default defineConfig(({ mode }) => ({
+  // A demonstração não lê o `.env.local`: nenhum endereço de verdade entra nela.
+  ...(mode === 'demo'
+    ? {
+        envDir: false as const,
+        define: { 'import.meta.env.VITE_SUPABASE_URL': JSON.stringify('https://seu-projeto.supabase.co') },
+      }
+    : {}),
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'demo',
       // O app avisa e a pessoa escolhe quando atualizar (src/main.tsx).
       registerType: 'prompt',
       injectRegister: false,
@@ -72,9 +82,10 @@ export default defineConfig({
     },
   },
   resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
+    alias: [
+      ...(mode === 'demo' ? [{ find: /^@\/lib\/supabase$/, replacement: `${src}/demo/supabase.ts` }] : []),
+      { find: '@', replacement: src },
+    ],
   },
   test: {
     environment: 'jsdom',
@@ -82,4 +93,4 @@ export default defineConfig({
     css: false,
     include: ['src/**/*.test.{ts,tsx}', 'supabase/functions/**/*.test.ts'],
   },
-})
+}))

@@ -49,6 +49,8 @@ cp .env.example .env.local   # e cole a ANON_KEY de `npx supabase status`
 npm run dev                  # http://localhost:5190
 ```
 
+Para só olhar, sem Docker nem conta: `npm run dev:demo` abre em http://localhost:5191 com dados inventados, guardados na memória da aba (`src/demo/`).
+
 O e-mail com o link de acesso não sai da máquina: ele aparece em http://127.0.0.1:54424.
 
 | Comando             | O que faz                                          |

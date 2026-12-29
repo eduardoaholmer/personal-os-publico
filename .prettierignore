@@ -1,4 +1,5 @@
 dist
+dist-demo
 coverage
 dev-dist
 package-lock.json
